@@ -7,8 +7,7 @@ interface FlightRepository {
     suspend fun searchFlights(
         departureId: String,
         arrivalId: String,
-        outboundDate: String,
-        apiKey: String
+        outboundDate: String
     ): Result<List<FlightOption>>
 
     fun searchAirports(query: String): List<Airport>

@@ -10,12 +10,11 @@ class SearchFlightsUseCase @Inject constructor(
     suspend operator fun invoke(
         departureId: String,
         arrivalId: String,
-        outboundDate: String,
-        apiKey: String
+        outboundDate: String
     ): Result<List<FlightOption>> {
         if (departureId.isBlank() || arrivalId.isBlank()) {
             return Result.failure(IllegalArgumentException("Bandara asal dan tujuan wajib diisi."))
         }
-        return repository.searchFlights(departureId, arrivalId, outboundDate, apiKey)
+        return repository.searchFlights(departureId, arrivalId, outboundDate)
     }
 }

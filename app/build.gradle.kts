@@ -1,3 +1,11 @@
+import java.util.Properties
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -8,7 +16,7 @@ plugins {
 
 android {
     namespace = "com.hexalomix.flightly"
-    compileSdk = 36 // atau sesuaikan dengan SDK platform yang terpasang di D:\androidproject / SDK Manager
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.hexalomix.flightly"
@@ -18,6 +26,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val serpApiKey: String = localProperties.getProperty("SERP_API_KEY") ?: ""
+        buildConfigField("String", "SERP_API_KEY", "\"$serpApiKey\"")
     }
 
     buildTypes {
@@ -35,8 +46,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

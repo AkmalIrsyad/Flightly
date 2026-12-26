@@ -12,7 +12,6 @@ interface FlightApiService {
         @Query("arrival_id") arrivalId: String,
         @Query("outbound_date") outboundDate: String,
         @Query("currency") currency: String = "USD",
-        @Query("type") type: Int = 2, // 2 = One way
-        @Query("api_key") apiKey: String
+        @Query("type") type: Int = 2 // 2 = One way
     ): FlightResponseDto
 }

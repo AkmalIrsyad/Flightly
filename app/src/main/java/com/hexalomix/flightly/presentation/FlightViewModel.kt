@@ -22,9 +22,6 @@ class FlightViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(FlightUiState())
     val uiState: StateFlow<FlightUiState> = _uiState.asStateFlow()
 
-    // Ganti dengan API Key dari serpapi.com/dashboard
-    private val serpApiKey = "MASUKKAN_API_KEY_SERPAPI_KAMU"
-
     init {
         _uiState.update { it.copy(filteredAirports = repository.searchAirports("")) }
     }
@@ -66,8 +63,7 @@ class FlightViewModel @Inject constructor(
             val result = searchFlightsUseCase(
                 departureId = state.departureAirport.iataCode,
                 arrivalId = state.arrivalAirport.iataCode,
-                outboundDate = state.outboundDate,
-                apiKey = serpApiKey
+                outboundDate = state.outboundDate
             )
             result.onSuccess { list ->
                 _uiState.update { it.copy(flights = list, isLoading = false) }

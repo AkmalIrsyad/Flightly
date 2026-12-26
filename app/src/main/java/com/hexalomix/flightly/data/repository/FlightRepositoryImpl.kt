@@ -16,15 +16,13 @@ class FlightRepositoryImpl @Inject constructor(
     override suspend fun searchFlights(
         departureId: String,
         arrivalId: String,
-        outboundDate: String,
-        apiKey: String
+        outboundDate: String
     ): Result<List<FlightOption>> {
         return try {
             val response = apiService.getFlights(
                 departureId = departureId,
                 arrivalId = arrivalId,
-                outboundDate = outboundDate,
-                apiKey = apiKey
+                outboundDate = outboundDate
             )
 
             if (response.error != null) {
