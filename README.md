@@ -83,6 +83,11 @@ com.hexalomix.flightly/
    - Klik **Run 'app'** untuk menjalankan aplikasi di Emulator atau Perangkat Android.
 
 ---
+## ▶️ Video Demo On Youtube
+
+https://youtube.com/shorts/766yXNH3NFg?is=VEZaeR-vHNTifVeC
+
+---
 
 ## 📄 Lisensi
 
