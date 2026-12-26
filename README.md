@@ -4,15 +4,6 @@
 
 ---
 
-## 📱 Screenshots
-
-> **Petunjuk Peletakan Screenshot:**
-> 1. Buat folder bernama `docs/screenshots/` di dalam direktori utama proyek (`D:/Flightly/docs/screenshots/`).
-> 2. Simpan gambar screenshot aplikasi Anda di dalam folder tersebut dengan nama file:
->    - `home_screen.png` (Tampilan utama pencarian bandara)
->    - `airport_sheet.png` (Tampilan modal pencarian bandara)
->    - `flight_results.png` (Tampilan daftar tiket pesawat)
-
 |                  Tampilan Utama                  |                    Pilih Bandara                     |                 Hasil Pencarian Tiket                  |
 |:------------------------------------------------:|:----------------------------------------------------:|:------------------------------------------------------:|
 | ![Home Screen](docs/screenshots/home_screen.jpg) | ![Airport Sheet](docs/screenshots/airport_sheet.jpg) | ![Flight Results](docs/screenshots/flight_results.jpg) |
